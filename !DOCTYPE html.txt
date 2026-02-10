@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Treinamento e Governança em CRM - Zahil Vinhos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #0a0a0a;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .nav-wrapper {
+            background-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo-section img {
+            height: 60px;
+            width: auto;
+        }
+        
+        .author-tag {
+            font-size: 0.9em;
+            color: #666;
+            padding-left: 20px;
+            border-left: 2px solid #6b1428;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .nav-links a {
+            padding: 10px 18px;
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 0.95em;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: #6b1428;
+            color: #ffffff;
+        }
+        
+        /* Page Container */
+        .page-container {
+            margin-top: 100px;
+            min-height: 100vh;
+        }
+        
+        .page {
+            display: none;
+            min-height: calc(100vh - 100px);
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 80px 40px;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 10px 60px rgba(0,0,0,0.3);
+        }
+        
+        /* Typography */
+        h1 {
+            font-size: 3em;
+            color: #6b1428;
+            margin-bottom: 30px;
+            font-weight: 700;
+            border-bottom: 4px solid #6b1428;
+            padding-bottom: 20px;
+        }
+        
+        h2 {
+            font-size: 2.2em;
+            color: #6b1428;
+            margin: 40px 0 25px 0;
+            font-weight: 700;
+        }
+        
+        h3 {
+            font-size: 1.6em;
+            color: #1a1a1a;
+            margin: 30px 0 20px 0;
+            font-weight: 600;
+        }
+        
+        h4 {
+            font-size: 1.3em;
+            color: #6b1428;
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #2d2d2d;
+        }
+        
+        ul, ol {
+            margin: 20px 0 20px 40px;
+        }
+        
+        li {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+        
+        strong {
+            color: #6b1428;
+            font-weight: 600;
+        }
+        
+        /* Cards */
+        .card {
+            background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+            border-left: 5px solid #6b1428;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .module-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 35px;
+            transition: all 0.3s ease;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(107,20,40,0.2);
+            border-color: #6b1428;
+        }
+        
+        .module-card h4 {
+            color: #6b1428;
+            font-size: 1.5em;
+            margin-top: 0;
+        }
+        
+        /* Dashboard Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #6b1428 0%, #8b1a36 100%);
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(107,20,40,0.3);
+        }
+        
+        .metric-number {
+            font-size: 3em;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+        
+        .metric-label {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+        
+        th {
+            background: #6b1428;
+            color: #ffffff;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+        
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 1.02em;
+        }
+        
+        tr:hover {
+            background-color: #f8f8f8;
+        }
+        
+        /* Highlight Box */
+        .highlight {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffffff 100%);
+            border-left: 6px solid #6b1428;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        /* Action Buttons */
+        .action-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #ffffff;
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+            text-align: center;
+        }
+        
+        .action-section h2 {
+            color: #ffffff;
+            margin-top: 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #6b1428;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #8b1a36;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(107,20,40,0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            text-align: center;
+            padding: 40px;
+            margin-top: 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .page-content {
+                padding: 40px 30px;
+            }
+            
+            h1 { font-size: 2.2em; }
+            h2 { font-size: 1.8em; }
+            
+            .card-grid,
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-wrapper">
+        <nav>
+            <div class="logo-section">
+                <img src="https://zahil.com.br/wp-content/uploads/2022/06/Logo-ZAHIL-Vinhos-Importacao-e-Distribuicao-de-Vinhos.png" alt="Zahil Vinhos">
+                <span class="author-tag">Breno Souto - CRM</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="showPage('visao')" class="active">Visão Geral</a>
+                <a href="#" onclick="showPage('publico')">Público-Alvo</a>
+                <a href="#" onclick="showPage('resultados')">Resultados</a>
+                <a href="#" onclick="showPage('governanca')">Governança</a>
+                <a href="#" onclick="showPage('modulos')">Módulos</a>
+                <a href="#" onclick="showPage('metodologia')">Metodologia</a>
+                <a href="#" onclick="showPage('proximos')">Próximos Passos</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="page-container">
+        <!-- PÁGINA 1: VISÃO GERAL -->
+        <div id="visao" class="page active">
+            <div class="page-content">
+                <h1>Programa de Treinamento e Governança em CRM</h1>
+                
+                <p style="font-size: 1.3em; color: #6b1428; font-weight: 500;">Capacitação estratégica e estrutura de governança para maximizar o potencial do nosso CRM</p>
+                
+                <div class="highlight">
+                    <h3>Contexto e Importância</h3>
+                    <p>A implementação de um CRM representa apenas o primeiro passo na jornada de transformação digital. O verdadeiro diferencial está na capacidade de extrair valor contínuo dessa ferramenta através de <strong>pessoas capacitadas</strong> e <strong>processos bem governados</strong>.</p>
+                    <p>Estudos do setor demonstram que até 70% das implementações de CRM falham em atingir seus objetivos, não por limitações tecnológicas, mas pela ausência de adoção consistente pelas equipes e falta de processos claros de governança.</p>
+                </div>
+                
+                <h2>Objetivo do Programa</h2>
+                <p>Este programa foi desenvolvido para garantir que a Zahil Vinhos não apenas implemente um CRM, mas <strong>crie uma cultura de dados orientada a resultados</strong>, onde cada membro do time comercial compreende, utiliza e confia no sistema como ferramenta estratégica de crescimento.</p>
+                
+                <div class="card">
+                    <h3>Nossa Abordagem</h3>
+                    <ul>
+                        <li><strong>Capacitação Completa:</strong> Treinamento estruturado em 9 módulos progressivos</li>
+                        <li><strong>Governança Estabelecida:</strong> Papéis, responsabilidades e rituais claros</li>
+                        <li><strong>Adoção Sustentável:</strong> Acompanhamento contínuo e suporte dedicado</li>
+                        <li><strong>Maturidade Progressiva:</strong> Evolução planejada em 5 estágios</li>
+                        <li><strong>Melhoria Contínua:</strong> Processos de feedback e otimização constante</li>
+                    </ul>
+                </div>
+                
+                <h2>Estrutura do Programa</h2>
+                
+                <div class="card-grid">
+                    <div class="module-card">
+                        <h4>📚 Treinamento</h4>
+                        <p>9 módulos cobrindo desde fundamentos até práticas avançadas de análise e otimização</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>🎯 Governança</h4>
+                        <p>Estrutura de papéis, responsabilidades e rituais para garantir qualidade e consistência</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>📈 Métricas</h4>
+                        <p>KPIs e dashboards para acompanhar adoção, qualidade de dados e evolução do CRM</p>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>🔄 Melhoria Contínua</h4>
+                        <p>Processos estabelecidos para evolução constante baseada em feedback e resultados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 2: PÚBLICO-ALVO -->
+        <div id="publico" class="page">
+            <div class="page-content">
+                <h1>Público-Alvo do Programa</h1>
+                
+                <p style="font-size: 1.2em;">O programa de capacitação atenderá diferentes perfis de usuários do CRM, cada um com necessidades e objetivos específicos.</p>
+                
+                <h2>Times Comerciais</h2>
+                
+                <div class="card-grid">
+                    <div class="module-card">
+                        <h4>🍷 Equipe On Trade</h4>
+                        <p><strong>Perfil:</strong> Representantes que atendem bares, restaurantes e estabelecimentos de consumo imediato</p>
+                        <p><strong>Foco do Treinamento:</strong></p>
+                        <ul>
+                            <li>Gestão de relacionamento com contas On Trade</li>
+                            <li>Registro de visitas e degustações</li>
+                            <li>Controle de pedidos e entregas</li>
+                            <li>Gestão de pipeline específico On Trade</li>
+                            <li>Indicadores de performance por estabelecimento</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>🏪 Equipe Off Trade</h4>
+                        <p><strong>Perfil:</strong> Representantes que atendem distribuidores, varejos e pontos de venda para consumo posterior</p>
+                        <p><strong>Foco do Treinamento:</strong></p>
+                        <ul>
+                            <li>Gestão de contas Off Trade e distribuidores</li>
+                            <li>Controle de estoque em pontos de venda</li>
+                            <li>Negociações e contratos comerciais</li>
+                            <li>Análise de sell-out e sell-in</li>
+                            <li>Dashboards de performance por canal</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h2>Gestão e Liderança</h2>
+                
+                <div class="card">
+                    <h4>👔 Gestores Comerciais</h4>
+                    <p><strong>Perfil:</strong> Líderes de equipe responsáveis por metas, análise de performance e desenvolvimento do time</p>
+                    <p><strong>Foco do Treinamento:</strong></p>
+                    <ul>
+                        <li>Análise de pipeline e forecast</li>
+                        <li>Dashboards gerenciais e KPIs de equipe</li>
+                        <li>Gestão de metas e performance individual</li>
+                        <li>Identificação de oportunidades e riscos</li>
+                        <li>Coaching de vendedores usando dados do CRM</li>
+                        <li>Tomada de decisão baseada em dados</li>
+                    </ul>
+                </div>
+                
+                <h2>Áreas de Suporte</h2>
+                
+                <div class="card-grid">
+                    <div class="module-card">
+                        <h4>📢 Equipe de Marketing</h4>
+                        <p><strong>Perfil:</strong> Profissionais responsáveis por campanhas, geração de demanda e relacionamento com clientes</p>
+                        <p><strong>Foco do Treinamento:</strong></p>
+                        <ul>
+                            <li>Criação e gestão de campanhas</li>
+                            <li>Segmentação de base e listas</li>
+                            <li>Lead scoring e qualificação</li>
+                            <li>Análise de ROI de campanhas</li>
+                            <li>Integração Marketing-Vendas</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>⚙️ Administradores CRM</h4>
+                        <p><strong>Perfil:</strong> Responsáveis pela configuração, manutenção e evolução do sistema</p>
+                        <p><strong>Foco do Treinamento:</strong></p>
+                        <ul>
+                            <li>Configurações avançadas</li>
+                            <li>Gestão de permissões e acessos</li>
+                            <li>Automações e workflows</li>
+                            <li>Integração com outros sistemas</li>
+                            <li>Auditoria de dados e compliance</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="highlight">
+                    <h3>📊 Total de Colaboradores a Treinar</h3>
+                    <p>Estima-se capacitar aproximadamente <strong>40-50 colaboradores</strong> distribuídos entre os diferentes perfis, garantindo cobertura completa das áreas envolvidas com o CRM.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 3: RESULTADOS ESPERADOS -->
+        <div id="resultados" class="page">
+            <div class="page-content">
+                <h1>Resultados Esperados</h1>
+                
+                <p style="font-size: 1.2em;">Ao final do programa de treinamento e governança, esperamos atingir os seguintes resultados mensuráveis:</p>
+                
+                <h2>Dashboard de Resultados Projetados</h2>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Taxa de Adoção do CRM</div>
+                        <div class="metric-number">90%+</div>
+                        <p style="font-size: 0.95em; margin-top: 10px;">Todas as interações comerciais registradas no sistema</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-label">Redução em Onboarding</div>
+                        <div class="metric-number">70%</div>
+                        <p style="font-size: 0.95em; margin-top: 10px;">Novos colaboradores produtivos em menos de 1 semana</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-label">Qualidade de Dados</div>
+                        <div class="metric-number">95%+</div>
+                        <p style="font-size: 0.95em; margin-top: 10px;">Dados completos, sem duplicidades ou inconsistências</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-label">Uso de Dashboards</div>
+                        <div class="metric-number">100%</div>
+                        <p style="font-size: 0.95em; margin-top: 10px;">Gestores usando dados para decisões diárias</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-label">Ganho de Produtividade</div>
+                        <div class="metric-number">+35%</div>
+                        <p style="font-size: 0.95em; margin-top: 10px;">Melhor organização e priorização de atividades</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-label">Redução Tempo Admin</div>
+                        <div class="metric-number">-40%</div>
+                        <p style="font-size: 0.95em; margin-top: 10px;">Automações e fluxos otimizados</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-label">Taxa de Conversão</div>
+                        <div class="metric-number">+25%</div>
+                        <p style="font-size: 0.95em; margin-top: 10px;">Follow-up estruturado e dados completos</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-label">Precisão em Forecast</div>
+                        <div class="metric-number">+50%</div>
+                        <p style="font-size: 0.95em; margin-top: 10px;">Dados confiáveis e histórico consolidado</p>
+                    </div>
+                </div>
+                
+                <h2>Indicadores de Sucesso por Fase</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fase</th>
+                                <th>Período</th>
+                                <th>Indicadores de Sucesso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Adoção Inicial</strong></td>
+                                <td>Meses 1-2</td>
+                                <td>
+                                    • 80%+ de usuários ativos diariamente<br>
+                                    • Todos os contatos migrados<br>
+                                    • 100% das atividades registradas
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Padronização</strong></td>
+                                <td>Meses 3-4</td>
+                                <td>
+                                    • Zero duplicidades<br>
+                                    • 95%+ campos obrigatórios preenchidos<br>
+                                    • Processos mapeados no CRM
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Otimização</strong></td>
+                                <td>Meses 5-6</td>
+                                <td>
+                                    • 5+ automações implementadas<br>
+                                    • 40% redução tempo gestão pipeline<br>
+                                    • Segmentações avançadas em uso
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Inteligência</strong></td>
+                                <td>Meses 7-9</td>
+                                <td>
+                                    • Dashboards por função ativos<br>
+                                    • Decisões baseadas em dados<br>
+                                    • Análises preditivas funcionando
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Excelência</strong></td>
+                                <td>Meses 10+</td>
+                                <td>
+                                    • CRM como fonte única de verdade<br>
+                                    • Integrações completas<br>
+                                    • Cultura data-driven consolidada
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="highlight">
+                    <h3>ROI Esperado</h3>
+                    <p>Com base em benchmarks do setor e melhores práticas de implementação de CRM, projetamos um <strong>ROI de 300-500%</strong> no primeiro ano através de:</p>
+                    <ul>
+                        <li>Ganhos de eficiência operacional e redução de tarefas manuais</li>
+                        <li>Aumento de conversão e redução de ciclo de vendas</li>
+                        <li>Melhor retenção de clientes e identificação de upsell</li>
+                        <li>Redução de custos com onboarding e treinamento</li>
+                        <li>Tomada de decisão mais rápida e assertiva</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 4: GOVERNANÇA -->
+        <div id="governanca" class="page">
+            <div class="page-content">
+                <h1>Estrutura de Governança de CRM</h1>
+                
+                <p style="font-size: 1.2em;">A governança estabelece as regras, responsabilidades e rituais que garantem qualidade, consistência e evolução contínua do CRM.</p>
+                
+                <h2>Papéis e Responsabilidades</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Papel</th>
+                                <th>Responsabilidades</th>
+                                <th>Frequência</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>CRM Owner</strong></td>
+                                <td>
+                                    • Define estratégia e prioridades do CRM<br>
+                                    • Aprova mudanças estruturais<br>
+                                    • Alinha CRM com objetivos de negócio
+                                </td>
+                                <td>Mensal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CRM Administrator</strong></td>
+                                <td>
+                                    • Gerencia configurações e permissões<br>
+                                    • Garante qualidade de dados<br>
+                                    • Realiza auditorias e treina usuários
+                                </td>
+                                <td>Diária</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data Stewards</strong></td>
+                                <td>
+                                    • Validam dados em suas áreas<br>
+                                    • Identificam anomalias<br>
+                                    • Garantem aderência aos padrões
+                                </td>
+                                <td>Semanal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Power Users</strong></td>
+                                <td>
+                                    • Suportam colegas de equipe<br>
+                                    • Testam novas funcionalidades<br>
+                                    • Fornecem feedback para melhorias
+                                </td>
+                                <td>Diária</td>
+                            </tr>
+                            <tr>
+                                <td><strong>End Users</strong></td>
+                                <td>
+                                    • Utilizam CRM nas atividades diárias<br>
+                                    • Registram e atualizam informações<br>
+                                    • Seguem processos estabelecidos
+                                </td>
+                                <td>Diária</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <h2>Rituais de Acompanhamento</h2>
+                
+                <div class="card-grid">
+                    <div class="module-card">
+                        <h4>⏰ Daily CRM Check (5 min)</h4>
+                        <p><strong>Objetivo:</strong> Iniciar o dia com visão clara de prioridades</p>
+                        <ul>
+                            <li>Revisar tarefas e follow-ups</li>
+                            <li>Atualizar oportunidades</li>
+                            <li>Registrar interações do dia anterior</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>📊 Weekly Data Quality (30 min)</h4>
+                        <p><strong>Objetivo:</strong> Manter base de dados limpa</p>
+                        <ul>
+                            <li>Revisar cadastros da semana</li>
+                            <li>Corrigir duplicidades</li>
+                            <li>Validar campos obrigatórios</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>📈 Monthly Performance (1h)</h4>
+                        <p><strong>Objetivo:</strong> Avaliar saúde do CRM</p>
+                        <ul>
+                            <li>Análise de métricas de adoção</li>
+                            <li>Revisão de KPIs comerciais</li>
+                            <li>Identificação de gargalos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>🎯 Quarterly Strategy (2h)</h4>
+                        <p><strong>Objetivo:</strong> Alinhar evolução com estratégia</p>
+                        <ul>
+                            <li>Revisão de objetivos</li>
+                            <li>Avaliação de novas funcionalidades</li>
+                            <li>Roadmap de melhorias</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h2>Padrões de Qualidade de Dados</h2>
+                
+                <div class="highlight">
+                    <ul>
+                        <li><strong>Zero Duplicidade:</strong> Detecção automática + validação humana semanal</li>
+                        <li><strong>Campos Obrigatórios:</strong> CNPJ, contato, segmento sempre preenchidos</li>
+                        <li><strong>Nomenclatura Padronizada:</strong> Listas predefinidas para categorias</li>
+                        <li><strong>Enriquecimento Contínuo:</strong> Atualização progressiva de informações</li>
+                        <li><strong>Auditoria:</strong> Logs de alterações e responsáveis identificáveis</li>
+                    </ul>
+                </div>
+                
+                <h2>Princípios de Tomada de Decisão</h2>
+                
+                <div class="card">
+                    <ul>
+                        <li><strong>Dados Antes de Intuição:</strong> Decisões suportadas por métricas do CRM</li>
+                        <li><strong>Dashboards Acionáveis:</strong> Painéis que indicam o que fazer</li>
+                        <li><strong>Alertas Preditivos:</strong> Notificações para oportunidades em risco</li>
+                        <li><strong>Análise de Tendências:</strong> Decisões baseadas em séries históricas</li>
+                        <li><strong>Feedback Loop:</strong> Rastreamento de resultados para validação</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 5: MÓDULOS -->
+        <div id="modulos" class="page">
+            <div class="page-content">
+                <h1>Módulos de Treinamento</h1>
+                
+                <p style="font-size: 1.2em;">O programa é estruturado em 9 módulos progressivos, do básico ao avançado.</p>
+                
+                <div class="module-card">
+                    <h4>Módulo 1: Onboarding em CRM (2h)</h4>
+                    <p><strong>Objetivo:</strong> Apresentar o CRM, sua importância e benefícios diretos</p>
+                    <p><strong>Conteúdo:</strong></p>
+                    <ul>
+                        <li>O que é CRM e por que usamos na Zahil</li>
+                        <li>Conexão entre Marketing, Vendas e Atendimento</li>
+                        <li>Tour pela plataforma e funcionalidades</li>
+                        <li>Primeiro login e configuração de perfil</li>
+                    </ul>
+                </div>
+                
+                <div class="module-card">
+                    <h4>Módulo 2: Fundamentos de CRM e Dados (3h)</h4>
+                    <p><strong>Objetivo:</strong> Construir alfabetização em dados e conceitos de CRM</p>
+                    <p><strong>Conteúdo:</strong></p>
+                    <ul>
+                        <li>Conceitos: leads, contatos, contas, oportunidades</li>
+                        <li>Estrutura e relacionamento de dados</li>
+                        <li>Importância da qualidade de dados</li>
+                        <li>LGPD e privacidade</li>
+                    </ul>
+                </div>
+                
+                <div class="module-card">
+                    <h4>Módulo 3: Operação Diária do CRM (4h)</h4>
+                    <p><strong>Objetivo:</strong> Dominar atividades cotidianas e fluxos essenciais</p>
+                    <p><strong>Conteúdo:</strong></p>
+                    <ul>
+                        <li>Criação e gestão de contatos/contas</li>
+                        <li>Registro de atividades e interações</li>
+                        <li>Gestão de tarefas e follow-ups</li>
+                        <li>Filtros, visualizações e buscas</li>
+                    </ul>
+                </div>
+                
+                <div class="module-card">
+                    <h4>Módulo 4: CRM para Marketing (3h)</h4>
+                    <p><strong>Objetivo:</strong> Capacitar marketing em campanhas e geração de demanda</p>
+                    <p><strong>Conteúdo:</strong></p>
+                    <ul>
+                        <li>Segmentação e listas de contatos</li>
+                        <li>Criação de campanhas</li>
+                        <li>Lead scoring e qualificação</li>
+                        <li>Análise de performance de campanhas</li>
+                    </ul>
+                </div>
+                
+                <div class="module-card">
+                    <h4>Módulo 5: CRM para Vendas (4h)</h4>
+                    <p><strong>Objetivo:</strong> Dominar processo de vendas completo no CRM</p>
+                    <p><strong>Conteúdo:</strong></p>
+                    <ul>
+                        <li>Qualificação de leads (BANT, CHAMP)</li>
+                        <li>Gestão de pipeline e forecast</li>
+                        <li>Criação de oportunidades</li>
+                        <li>Geração de propostas</li>
+                        <li>Dashboards de performance</li>
+                    </ul>
+                </div>
+                
+                <div class="module-card">
+                    <h4>Módulo 6: Análise de Dados e Indicadores (4h)</h4>
+                    <p><strong>Objetivo:</strong> Desenvolver capacidade analítica para insights acionáveis</p>
+                    <p><strong>Conteúdo:</strong></p>
+                    <ul>
+                        <li>Principais KPIs comerciais</li>
+                        <li>Construção de relatórios personalizados</li>
+                        <li>Criação de dashboards por função</li>
+                        <li>Análise de funil e conversão</li>
+                        <li>Forecasting e projeções</li>
+                    </ul>
+                </div>
+                
+                <div class="module-card">
+                    <h4>Módulo 7: Automações e Workflows (3h)</h4>
+                    <p><strong>Objetivo:</strong> Automatizar processos repetitivos para ganho de eficiência</p>
+                    <p><strong>Conteúdo:</strong></p>
+                    <ul>
+                        <li>Criação de automações básicas</li>
+                        <li>Workflows de nutrição</li>
+                        <li>Notificações e alertas</li>
+                        <li>Sequências de e-mail automatizadas</li>
+                    </ul>
+                </div>
+                
+                <div class="module-card">
+                    <h4>Módulo 8: Governança e Compliance (2h)</h4>
+                    <p><strong>Objetivo:</strong> Estabelecer cultura de responsabilidade e conformidade</p>
+                    <p><strong>Conteúdo:</strong></p>
+                    <ul>
+                        <li>Políticas de uso aceitável</li>
+                        <li>Responsabilidades por perfil</li>
+                        <li>Processos de auditoria</li>
+                        <li>LGPD: direitos e obrigações</li>
+                        <li>Rituais de governança</li>
+                    </ul>
+                </div>
+                
+                <div class="module-card">
+                    <h4>Módulo 9: Melhoria Contínua e Otimização (3h)</h4>
+                    <p><strong>Objetivo:</strong> Criar mentalidade de evolução constante</p>
+                    <p><strong>Conteúdo:</strong></p>
+                    <ul>
+                        <li>Identificação de gargalos</li>
+                        <li>Metodologia Plan-Do-Check-Act</li>
+                        <li>Testes A/B de processos</li>
+                        <li>Coleta de feedbacks</li>
+                        <li>Roadmap evolutivo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 6: METODOLOGIA -->
+        <div id="metodologia" class="page">
+            <div class="page-content">
+                <h1>Metodologia de Treinamento</h1>
+                
+                <h2>Formatos de Aprendizado</h2>
+                
+                <div class="card-grid">
+                    <div class="module-card">
+                        <h4>🎓 Workshops Práticos</h4>
+                        <ul>
+                            <li>Sessões interativas ao vivo</li>
+                            <li>Demonstrações em ambiente real</li>
+                            <li>Exercícios hands-on supervisionados</li>
+                            <li>Grupos pequenos (máx 15 pessoas)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>📚 Materiais de Apoio</h4>
+                        <ul>
+                            <li>Guias em PDF ilustrados</li>
+                            <li>Vídeos tutoriais gravados</li>
+                            <li>Checklists de boas práticas</li>
+                            <li>Base de conhecimento online</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>🧪 Ambiente Sandbox</h4>
+                        <ul>
+                            <li>Prática sem risco aos dados reais</li>
+                            <li>Cenários baseados na Zahil</li>
+                            <li>Simulações de casos de uso</li>
+                            <li>Feedback imediato</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>👥 Coaching Individual</h4>
+                        <ul>
+                            <li>Sessões 1:1 personalizadas</li>
+                            <li>Acompanhamento nas primeiras semanas</li>
+                            <li>Shadowing de atividades</li>
+                            <li>Planos de desenvolvimento</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h2>Princípios Pedagógicos</h2>
+                
+                <div class="highlight">
+                    <ul>
+                        <li><strong>Relevância Imediata:</strong> Conceitos ligados a tarefas reais do dia a dia</li>
+                        <li><strong>Learning by Doing:</strong> 60%+ do tempo dedicado à prática ativa</li>
+                        <li><strong>Casos Reais da Zahil:</strong> Exemplos baseados na nossa operação</li>
+                        <li><strong>Feedback Contínuo:</strong> Validação imediata de compreensão</li>
+                        <li><strong>Aplicação Imediata:</strong> Uso do aprendizado nas primeiras 24h</li>
+                    </ul>
+                </div>
+                
+                <h2>Cronograma de Implementação</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fase</th>
+                                <th>Semanas</th>
+                                <th>Atividades</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Preparação</strong></td>
+                                <td>1-2</td>
+                                <td>
+                                    • Definição de grupos de treinamento<br>
+                                    • Preparação de materiais<br>
+                                    • Setup do ambiente sandbox
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Módulos Base</strong></td>
+                                <td>3-6</td>
+                                <td>
+                                    • Módulos 1, 2 e 3 (Onboarding + Fundamentos + Operação)<br>
+                                    • Prática intensiva<br>
+                                    • Suporte dedicado
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Especialização</strong></td>
+                                <td>7-10</td>
+                                <td>
+                                    • Módulos específicos por área (Marketing, Vendas, Análise)<br>
+                                    • Casos práticos avançados
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Governança</strong></td>
+                                <td>11-12</td>
+                                <td>
+                                    • Módulos 8 e 9 (Governança + Melhoria Contínua)<br>
+                                    • Certificação de Power Users
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acompanhamento</strong></td>
+                                <td>Contínuo</td>
+                                <td>
+                                    • Office hours quinzenais<br>
+                                    • Reciclagens trimestrais<br>
+                                    • Suporte via canal dedicado
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <h2>Suporte Pós-Treinamento</h2>
+                
+                <div class="card">
+                    <h4>Primeiros 30 Dias:</h4>
+                    <ul>
+                        <li>Suporte dedicado com resposta em até 2 horas</li>
+                        <li>Office hours diárias (30 min)</li>
+                        <li>Check-ins semanais por equipe</li>
+                        <li>Sessões de reciclagem conforme necessidade</li>
+                    </ul>
+                    
+                    <h4>Após 30 Dias:</h4>
+                    <ul>
+                        <li>Canal de suporte via ticketing</li>
+                        <li>Office hours quinzenais</li>
+                        <li>Reciclagens trimestrais</li>
+                        <li>Programa de certificação para Power Users</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 7: PRÓXIMOS PASSOS -->
+        <div id="proximos" class="page">
+            <div class="page-content">
+                <h1>Próximos Passos</h1>
+                
+                <p style="font-size: 1.2em;">Para implementar este programa de treinamento e governança, seguiremos o seguinte plano de ação:</p>
+                
+                <h2>Fase 1: Planejamento e Preparação</h2>
+                
+                <div class="card">
+                    <h4>📋 Atividades Preparatórias (Semanas 1-2)</h4>
+                    <ol>
+                        <li><strong>Aprovação do Programa:</strong> Apresentação e validação com liderança comercial</li>
+                        <li><strong>Definição de Grupos:</strong> Segmentação de colaboradores por perfil e área</li>
+                        <li><strong>Calendário de Treinamentos:</strong> Agendamento de workshops considerando disponibilidade das equipes</li>
+                        <li><strong>Preparação de Materiais:</strong> Criação de guias, vídeos e checklists customizados</li>
+                        <li><strong>Setup Ambiente Sandbox:</strong> Configuração de ambiente de testes para práticas</li>
+                        <li><strong>Comunicação Interna:</strong> Divulgação do programa e importância para toda empresa</li>
+                    </ol>
+                </div>
+                
+                <h2>Fase 2: Execução dos Treinamentos</h2>
+                
+                <div class="card">
+                    <h4>🎯 Cronograma de Execução (Semanas 3-12)</h4>
+                    
+                    <p><strong>Semanas 3-6: Módulos Base</strong></p>
+                    <ul>
+                        <li>Semana 3: Módulo 1 (Onboarding) - Todas as equipes</li>
+                        <li>Semana 4: Módulo 2 (Fundamentos) - Todas as equipes</li>
+                        <li>Semanas 5-6: Módulo 3 (Operação Diária) - Prática intensiva</li>
+                    </ul>
+                    
+                    <p><strong>Semanas 7-10: Módulos Especializados</strong></p>
+                    <ul>
+                        <li>Módulo 4 (Marketing) - Equipe de Marketing</li>
+                        <li>Módulo 5 (Vendas) - Times On Trade e Off Trade</li>
+                        <li>Módulo 6 (Análise) - Gestores e Analistas</li>
+                        <li>Módulo 7 (Automações) - Administradores e Power Users</li>
+                    </ul>
+                    
+                    <p><strong>Semanas 11-12: Governança e Melhoria</strong></p>
+                    <ul>
+                        <li>Módulo 8 (Governança) - Todos os perfis</li>
+                        <li>Módulo 9 (Melhoria Contínua) - Power Users e Gestores</li>
+                    </ul>
+                </div>
+                
+                <h2>Fase 3: Estruturação da Governança</h2>
+                
+                <div class="card">
+                    <h4>⚙️ Implementação da Governança (Semanas 8-12)</h4>
+                    <ol>
+                        <li><strong>Definição de Papéis:</strong> Nomeação oficial de CRM Owner, Admins, Data Stewards e Power Users</li>
+                        <li><strong>Estabelecimento de Rituais:</strong> Criação de agendas recorrentes para daily checks, weekly reviews, monthly performance</li>
+                        <li><strong>Documentação de Processos:</strong> Formalização de padrões, políticas e boas práticas</li>
+                        <li><strong>Criação de Dashboards:</strong> Configuração de painéis de acompanhamento por perfil</li>
+                        <li><strong>Implementação de Automações:</strong> Setup de workflows e notificações automáticas</li>
+                    </ol>
+                </div>
+                
+                <h2>Recursos Necessários</h2>
+                
+                <div class="card-grid">
+                    <div class="module-card">
+                        <h4>👥 Equipe</h4>
+                        <ul>
+                            <li>1 CRM Manager (coordenação geral)</li>
+                            <li>2 Facilitadores de treinamento</li>
+                            <li>Disponibilidade das equipes para workshops</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>🛠️ Tecnologia</h4>
+                        <ul>
+                            <li>Ambiente CRM de produção</li>
+                            <li>Ambiente Sandbox para testes</li>
+                            <li>Plataforma para vídeos e materiais</li>
+                            <li>Ferramenta de tickets para suporte</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>📍 Infraestrutura</h4>
+                        <ul>
+                            <li>Sala de treinamento equipada</li>
+                            <li>Computadores para práticas</li>
+                            <li>Conexão estável de internet</li>
+                            <li>Sistema de videoconferência</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-card">
+                        <h4>📄 Materiais</h4>
+                        <ul>
+                            <li>Guias impressos e digitais</li>
+                            <li>Vídeos tutoriais</li>
+                            <li>Checklists e templates</li>
+                            <li>Base de conhecimento online</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h2>Indicadores de Acompanhamento</h2>
+                
+                <div class="highlight">
+                    <h4>Métricas que serão acompanhadas semanalmente:</h4>
+                    <ul>
+                        <li>✅ <strong>Taxa de Participação:</strong> % de colaboradores que completaram cada módulo</li>
+                        <li>📊 <strong>Taxa de Adoção:</strong> % de usuários ativos diariamente no CRM</li>
+                        <li>🎯 <strong>Qualidade de Dados:</strong> % de registros completos e sem duplicidades</li>
+                        <li>⏱️ <strong>Tempo de Resposta:</strong> Tempo médio de suporte e resolução de dúvidas</li>
+                        <li>⭐ <strong>Satisfação:</strong> NPS dos treinamentos aplicado após cada módulo</li>
+                        <li>💡 <strong>Aplicação Prática:</strong> % de funcionalidades ensinadas sendo utilizadas</li>
+                    </ul>
+                </div>
+                
+                <div class="action-section">
+                    <h2>Validação e Aprovação</h2>
+                    <p style="font-size: 1.2em;">Este programa foi desenvolvido para garantir que a Zahil Vinhos extraia o máximo valor do investimento em CRM através de pessoas capacitadas e processos bem governados.</p>
+                    <p>Próximas ações necessárias:</p>
+                    <ul style="text-align: left; max-width: 600px; margin: 20px auto;">
+                        <li>✓ Apresentação do programa para Diretoria Comercial</li>
+                        <li>✓ Aprovação de orçamento e recursos</li>
+                        <li>✓ Definição de datas de início</li>
+                        <li>✓ Nomeação de responsáveis por área</li>
+                        <li>✓ Comunicação oficial para todas as equipes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Programa de Treinamento e Governança em CRM</strong></p>
+        <p>Zahil Vinhos | CRM Team - Breno Souto | 2026</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Remove active da todas as páginas e links
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Ativa a página selecionada
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Scroll para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
